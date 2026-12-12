@@ -15,7 +15,7 @@ NAME = "Al Manasik Tours and Travels"
 BN = "আল-মানাসিক ট্যুরস এন্ড ট্রাভেলস"
 EMAIL = "al-manasiktours@gmail.com"
 FB = "https://www.facebook.com/profile.php?id=61589787016274"
-ADDR = "City Park, Bypass, Ramu, Cox's Bazar, Bangladesh"
+ADDR = "City Park, 2nd Floor, Bypass, Ramu, Cox's Bazar, Bangladesh"
 PHONES = [("01815-859705","+8801815859705"),("01859-229201","+8801859229201")]  # from the opening banner
 PHONE_HTML = " / ".join(f'<a href="tel:{t}">{d}</a>' for d,t in PHONES)
 MD = "Nurul Amin Muhammad Shafi"
@@ -45,7 +45,6 @@ P = dict(
  grid='<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
  user='<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>',
  check='<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
- clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  arrow='<path d="M5 12h14M13 6l6 6-6 6"/>',
  menu='<path d="M4 6h16M4 12h16M4 18h16"/>',
 )
@@ -138,8 +137,7 @@ def contact_form(fid="contact-form"): return form("Travel inquiry", field("Servi
 def location_sec():
     q = "https://www.google.com/maps/search/?api=1&query=City+Park+Ramu+Cox%27s+Bazar"
     emb = "https://maps.google.com/maps?q=City+Park,+Ramu,+Cox%27s+Bazar,+Bangladesh&t=m&z=15&output=embed&iwloc=near"
-    rows = [("pin","Our Address",f'City Park, {tbc("floor to be confirmed")}, Bypass, Ramu, Cox\'s Bazar, Bangladesh'),
-            ("clock","Working Hours",f'Office hours: {tbc("to be supplied")}'),
+    rows = [("pin","Our Address",ADDR),
             ("phone","Contact Us",f'{PHONE_HTML}<br><a href="mailto:{EMAIL}">{EMAIL}</a>'),
             ("fb","Online &amp; Social",f'<a href="{FB}" target="_blank" rel="noopener">{NAME} on Facebook</a><br><a href="contact.html#inquiry" data-wa><span data-wa-label>Send a message</span></a>')]
     items = '<ul class="loc-list">' + "".join(f'<li><span class="loc-ico">{icon(i)}</span><div><b>{k}</b><span>{v}</span></div></li>' for i,k,v in rows) + "</ul>"
