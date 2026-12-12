@@ -1,5 +1,6 @@
 /* EDIT HERE: add verified numbers only. They appear across every page. */
 var AGENCY = {
+  hideExpiredOffers: false,  // set true when going live: offers with an end date then disappear after it
   phone: "",     // e.g. "+8801XXXXXXXXX"
   whatsapp: ""   // digits only with country code, e.g. "8801XXXXXXXXX"
 };
@@ -26,6 +27,37 @@ var AGENCY = {
     img.addEventListener("error", next);
     if (img.complete && !img.naturalWidth && img.currentSrc) next();
   });
+
+  /* Offers carousel */
+  $("[data-carousel]").forEach(function (car) {
+    var track = car.querySelector(".track"), dots = $(".dots button", car), timer = null, paused = false;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (AGENCY.hideExpiredOffers) $(".slide[data-expires]", track).forEach(function (s) {
+      if (new Date(s.getAttribute("data-expires") + "T23:59:59") < new Date()) s.remove();
+    });
+    var slides = $(".slide", track);
+    if (!slides.length) { car.closest("section").hidden = true; return; }
+    dots.forEach(function (d, i) { if (i >= slides.length) d.remove(); });
+    dots = $(".dots button", car);
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) { track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: reduce ? "auto" : "smooth" }); }
+    function mark() { var k = idx(); dots.forEach(function (d, i) { d.setAttribute("aria-current", i === k); }); }
+    track.addEventListener("scroll", mark); mark();
+    car.querySelector(".prev").addEventListener("click", function () { go(idx() - 1); });
+    car.querySelector(".next").addEventListener("click", function () { go(idx() + 1); });
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+    if (slides.length < 2) { $(".car-btn,.dots", car).forEach(function (e) { e.hidden = true; }); return; }
+    function start() { if (reduce || timer) return; timer = setInterval(function () { if (!paused && !document.hidden) go(idx() + 1); }, 6000); }
+    ["mouseenter", "focusin", "touchstart"].forEach(function (e) { car.addEventListener(e, function () { paused = true; }, { passive: true }); });
+    ["mouseleave", "focusout"].forEach(function (e) { car.addEventListener(e, function () { paused = false; }); });
+    car.addEventListener("touchend", function () { setTimeout(function () { paused = false; }, 8000); }, { passive: true });
+    start();
+  });
+
+  /* Fill the inquiry message when a visitor comes from an offer */
+  var offer = (location.search.match(/[?&]offer=([^&]+)/) || [])[1];
+  if (offer) { var d = document.querySelector('#contact-form textarea[name="Details"]');
+    if (d) d.value = "I would like details about: " + decodeURIComponent(offer.replace(/\+/g, " ")); }
 
   if (AGENCY.whatsapp) $("[data-wa]").forEach(function (a) {
     a.href = "https://wa.me/" + AGENCY.whatsapp; a.target = "_blank"; a.rel = "noopener";

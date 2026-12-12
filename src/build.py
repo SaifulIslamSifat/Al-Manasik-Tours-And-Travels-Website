@@ -15,7 +15,7 @@ NAME = "Al Manasik Tours and Travels"
 BN = "আল-মানাসিক ট্যুরস এন্ড ট্রাভেলস"
 EMAIL = "al-manasiktours@gmail.com"
 FB = "https://www.facebook.com/profile.php?id=61589787016274"
-ADDR = "City Park, 2nd Floor, Bypass, Ramu, Cox's Bazar, Bangladesh"
+ADDR = "City Park, Bypass, Ramu, Cox's Bazar, Bangladesh"
 PHONES = [("01815-859705","+8801815859705"),("01859-229201","+8801859229201")]  # from the opening banner
 PHONE_HTML = " / ".join(f'<a href="tel:{t}">{d}</a>' for d,t in PHONES)
 MD = "Nurul Amin Muhammad Shafi"
@@ -134,7 +134,7 @@ def form(title, extra, fid):
 SERVICES = ["Hajj","Umrah","Visa processing","Domestic tour","International tour","Air ticket","Bus, rail or ship ticket","Hotel reservation","Other service"]
 def contact_form(fid="contact-form"): return form("Travel inquiry", field("Service needed", req=True, opts=SERVICES), fid)
 def contact_details():
-    rows = [("pin","Office",ADDR),
+    rows = [("pin","Office",f'City Park, {tbc("floor to be confirmed")}, Bypass, Ramu, Cox\'s Bazar, Bangladesh'),
             ("mail","Email",f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
             ("phone","Phone",PHONE_HTML),
             ("fb","Facebook",f'<a href="{FB}" target="_blank" rel="noopener">{NAME} on Facebook</a>')]
@@ -176,6 +176,33 @@ def pilgrim(slot, alt, name, text, href):
     return f'<article class="pilgrim">{photo(slot, alt, "arch")}<div><h3>{name}</h3><p>{text}</p><p>Package price, dates, airline and hotel: {tbc("to be announced")}</p><div class="btns">{btn("Ask for package details","contact.html#inquiry")}<a class="btn line" href="{href}">About {name}</a></div></div></article>'
 
 # ---------- home ----------
+OFFERS = [
+ dict(slot="offer-jeep", title="Tourist Jeep Service", expires="",
+      alt="Flyer: Tourist Jeep Service with jeep rental, tour package, group and family trips. Contact 01619-553610 or 01870-092122.",
+      lines=["Jeep rental for tours","Tour packages","Group and family trips"], q="Tourist Jeep Service"),
+ dict(slot="offer-tour-27nov", title="One-day tour: Ramu – Bandarban – Ramu", expires="2026-11-27", date="Tour date: 27 November",
+      alt="Flyer: exclusive one-day tour Ramu to Bandarban and back on 27 November. Package price 1,299 taka, booking money 650 taka, booking closes 26 November.",
+      lines=["Visits: Dhatu Jadi, Rajbihar, waterfall, Meghla, Nilachal","Package price: 1,299 taka. Booking money: 650 taka","Includes microbus transport, lunch and a tour guide","Booking closes 26 November"], q="One-day tour Ramu-Bandarban-Ramu, 27 November"),
+ dict(slot="offer-tour-20nov", title="One-day tour: Ramu – Bandarban – Ramu", expires="2026-11-20", date="Tour date: 20 November 2026",
+      alt="Flyer: one-day tour package Ramu to Bandarban and back on 20 November 2026, 7:30 am from City Park Ramu Bypass. Package price 1,299 taka, booking money 650 taka.",
+      lines=["Departs 7:30 am from City Park, Ramu Bypass","Package price: 1,299 taka. Booking money: 650 taka","Includes microbus transport, lunch and a tour guide","Booking closed 18 November 2026"], q="One-day tour Ramu-Bandarban-Ramu, 20 November"),
+]
+def offers():
+    n = len(OFFERS); sl = ""
+    for i, o in enumerate(OFFERS):
+        src = find(o["slot"])
+        exp = f' data-expires="{o["expires"]}"' if o["expires"] else ""
+        date = f'<p class="sample" style="align-self:flex-start">{o["date"]}</p>' if o.get("date") else ""
+        q = urllib.parse.quote_plus(o["q"])
+        sl += f'''<article class="slide" role="group" aria-roledescription="slide" aria-label="Offer {i+1} of {n}"{exp}>
+<div class="shot"><div class="blur" style="background-image:url({src})"></div><img src="{src}" alt="{html.escape(o["alt"])}" {"" if i == 0 else 'loading="lazy"'}></div>
+<div class="info"><h3>{o["title"]}</h3>{date}<ul class="checks">{"".join(f"<li>{l}</li>" for l in o["lines"])}</ul>
+<div class="btns"><a class="btn" href="contact.html?offer={q}#inquiry">Ask about this offer</a>{wa("line")}</div></div></article>'''
+    ctl = f'''<button class="car-btn prev" type="button" aria-label="Previous offer">&#8249;</button><button class="car-btn next" type="button" aria-label="Next offer">&#8250;</button>
+<div class="dots" role="group" aria-label="Choose offer">{"".join(f'<button type="button" aria-label="Show offer {i+1}"></button>' for i in range(n))}</div>'''
+    return sec(head("Latest Offers","Current tours and services from our office. Ask us for dates and availability.",True) +
+        f'<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Latest offers"><div class="track" tabindex="0">{sl}</div>{ctl}</div>', "cream", "offers")
+
 def home():
     bg = find("hero")
     layers = [bg] if bg else [remote(n, 1920) for n in PHOTOS["hero"]]
@@ -215,7 +242,7 @@ def home():
     other = sec(head("Other Services","Support for the rest of your trip.",True) + boxes())
     partners = sec(head("Partner Agencies","",True) + '<ul class="partners">' + "".join(f"<li>{p}</li>" for p in ["Al-Ahli Business Association","Al-Gani","Jonony International","Diganta Travel Agency","Bin Shams","Akash Bari Holidays",'<span lang="ar" dir="rtl">وكالة مكة</span>']) + "</ul>", "cream")
     contact = sec('<div class="split"><div>' + head("Contact Us","Visit our office in Ramu or send your travel requirements.") + contact_details() + wa("") + mapbox() + "</div><div>" + contact_form() + "</div></div>", "", "inquiry")
-    return hero + services + hu + tours + why + steps + other + partners + contact
+    return hero + offers() + services + hu + tours + why + steps + other + partners + contact
 
 page("index.html", f"{NAME} | Hajj, Umrah & Travel Agency in Ramu, Cox's Bazar",
      "Hajj, Umrah, visa processing, air, bus, rail and ship tickets, tour packages and hotel inquiries from Al Manasik Tours and Travels, Ramu, Cox's Bazar.", home())
