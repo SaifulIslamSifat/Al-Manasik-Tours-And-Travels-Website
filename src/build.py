@@ -18,6 +18,7 @@ FB = "https://www.facebook.com/profile.php?id=61589787016274"
 ADDR = "City Park, 2nd Floor, Bypass, Ramu, Cox's Bazar, Bangladesh"
 PHONES = [("01815-859705","+8801815859705"),("01859-229201","+8801859229201")]  # from the opening banner
 PHONE_HTML = " / ".join(f'<a href="tel:{t}">{d}</a>' for d,t in PHONES)
+WA_URL = "https://wa.me/" + PHONES[0][1].lstrip("+")
 MD = "Nurul Amin Muhammad Shafi"
 MD_BN = "নুরুল আমিন মুহাম্মদ শফি"
 
@@ -69,7 +70,7 @@ def sec(body, cls="", id=""):
     return f'<section class="sec {cls}"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="wrap">{body}</div></section>'
 def btn(label, href, cls=""): return f'<a class="btn {cls}" href="{href}">{label}</a>'
 def wa(cls="gold", label="WhatsApp inquiry"):
-    return f'<a class="btn {cls}" href="contact.html#inquiry" data-wa>{icon("chat")}{label}</a>'
+    return f'<a class="btn {cls}" href="{WA_URL}" target="_blank" rel="noopener" data-wa>{icon("chat")}{label}</a>'
 
 # ---------- navigation ----------
 NAV = [
@@ -109,7 +110,7 @@ def footer():
 </div><div class="copy"><div class="wrap">© 2026 {NAME}. All rights reserved. · <a href="photo-credits.html">Photo credits</a></div></div></footer>
 <nav class="dock" aria-label="Quick contact">
 <a href="tel:{PHONES[0][1]}">{icon("phone")}Call</a>
-<a href="contact.html#inquiry" data-wa>{icon("chat")}<span data-wa-label>Message</span></a>
+<a href="{WA_URL}" target="_blank" rel="noopener" data-wa>{icon("chat")}<span data-wa-label>WhatsApp</span></a>
 <a href="booking.html">{icon("plane")}Book inquiry</a></nav>'''
 
 # ---------- forms ----------
@@ -139,7 +140,7 @@ def location_sec():
     emb = "https://maps.google.com/maps?q=City+Park,+Ramu,+Cox%27s+Bazar,+Bangladesh&t=m&z=15&output=embed&iwloc=near"
     rows = [("pin","Our Address",ADDR),
             ("phone","Contact Us",f'{PHONE_HTML}<br><a href="mailto:{EMAIL}">{EMAIL}</a>'),
-            ("fb","Online &amp; Social",f'<a href="{FB}" target="_blank" rel="noopener">{NAME} on Facebook</a><br><a href="contact.html#inquiry" data-wa><span data-wa-label>Send a message</span></a>')]
+            ("fb","Online &amp; Social",f'<a href="{FB}" target="_blank" rel="noopener">{NAME} on Facebook</a><br><a href="{WA_URL}" target="_blank" rel="noopener" data-wa><span data-wa-label>WhatsApp</span></a>')]
     items = '<ul class="loc-list">' + "".join(f'<li><span class="loc-ico">{icon(i)}</span><div><b>{k}</b><span>{v}</span></div></li>' for i,k,v in rows) + "</ul>"
     left = f'<div><span class="loc-pill">Visit us</span><h2 class="loc-title">Our Office Location</h2><p class="loc-sub">Visit our office in Ramu for Hajj, Umrah, visa and travel guidance, or get in touch with our team.</p>{items}<a class="btn loc-btn" href="{q}" target="_blank" rel="noopener">Get Directions on Google Maps{icon("arrow")}</a></div>'
     right = f'<div class="loc-map"><iframe title="Map of City Park, Ramu, Cox\'s Bazar" src="{emb}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'

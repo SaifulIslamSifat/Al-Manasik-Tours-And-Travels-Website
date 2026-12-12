@@ -1,8 +1,8 @@
 /* EDIT HERE: add verified numbers only. They appear across every page. */
 var AGENCY = {
   hideExpiredOffers: false,  // set true when going live: offers with an end date then disappear after it
-  phone: "",     // e.g. "+8801XXXXXXXXX"
-  whatsapp: ""   // digits only with country code, e.g. "8801XXXXXXXXX"
+  phone: "+8801815859705",     // e.g. "+8801XXXXXXXXX"
+  whatsapp: "8801815859705"   // digits only with country code, e.g. "8801XXXXXXXXX"
 };
 
 (function () {
