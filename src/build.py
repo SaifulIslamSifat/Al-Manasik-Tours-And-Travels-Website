@@ -204,8 +204,7 @@ def offers():
 <div class="shot"><div class="blur" style="background-image:url({src})"></div><img src="{src}" alt="{html.escape(o["alt"])}" {"" if i == 0 else 'loading="lazy"'}></div>
 <div class="info"><h3>{o["title"]}</h3>{date}<ul class="checks">{"".join(f"<li>{l}</li>" for l in o["lines"])}</ul>
 <div class="btns"><a class="btn" href="contact.html?offer={q}#inquiry">Ask about this offer</a>{wa("line")}</div></div></article>'''
-    ctl = f'''<button class="car-btn prev" type="button" aria-label="Previous offer">&#8249;</button><button class="car-btn next" type="button" aria-label="Next offer">&#8250;</button>
-<div class="dots" role="group" aria-label="Choose offer">{"".join(f'<button type="button" aria-label="Show offer {i+1}"></button>' for i in range(n))}</div>'''
+    ctl = f'''<div class="car-nav"><button class="car-btn prev" type="button" aria-label="Previous offer">&#8249;</button><div class="dots" role="group" aria-label="Choose offer">{"".join(f'<button type="button" aria-label="Show offer {i+1}"></button>' for i in range(n))}</div><button class="car-btn next" type="button" aria-label="Next offer">&#8250;</button></div>'''
     return sec(head("Latest Offers","Current tours and services from our office. Ask us for dates and availability.",True) +
         f'<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Latest offers"><div class="track" tabindex="0">{sl}</div>{ctl}</div>', "cream", "offers")
 
