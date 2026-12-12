@@ -2,7 +2,7 @@
 var AGENCY = {
   hideExpiredOffers: false,  // set true when going live: offers with an end date then disappear after it
   phone: "+8801815859705",     // e.g. "+8801XXXXXXXXX"
-  whatsapp: "8801815859705"   // digits only with country code, e.g. "8801XXXXXXXXX"
+  whatsapp: "8801612917054"   // digits only with country code, e.g. "8801XXXXXXXXX"
 };
 
 (function () {

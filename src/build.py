@@ -18,7 +18,7 @@ FB = "https://www.facebook.com/profile.php?id=61589787016274"
 ADDR = "City Park, 2nd Floor, Bypass, Ramu, Cox's Bazar, Bangladesh"
 PHONES = [("01815-859705","+8801815859705"),("01859-229201","+8801859229201")]  # from the opening banner
 PHONE_HTML = " / ".join(f'<a href="tel:{t}">{d}</a>' for d,t in PHONES)
-WA_URL = "https://wa.me/" + PHONES[0][1].lstrip("+")
+WA_URL = "https://wa.me/8801612917054"
 MD = "Nurul Amin Muhammad Shafi"
 MD_BN = "নুরুল আমিন মুহাম্মদ শফি"
 
