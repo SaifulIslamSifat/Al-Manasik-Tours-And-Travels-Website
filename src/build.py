@@ -45,6 +45,8 @@ P = dict(
  grid='<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
  user='<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>',
  check='<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+ clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ arrow='<path d="M5 12h14M13 6l6 6-6 6"/>',
  menu='<path d="M4 6h16M4 12h16M4 18h16"/>',
 )
 def icon(n): return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{P[n]}</svg>'
@@ -133,15 +135,20 @@ def form(title, extra, fid):
 <textarea rows="7" readonly aria-label="Your inquiry message"></textarea><div class="btns"><button class="btn" type="button" data-copy>Copy message</button><a class="btn line" data-mail href="mailto:{EMAIL}">Open email app</a><a class="btn line" data-send-wa target="_blank" rel="noopener" hidden>Send on WhatsApp</a><a class="btn line" href="{FB}" target="_blank" rel="noopener">Facebook page</a></div></div></form>'''
 SERVICES = ["Hajj","Umrah","Visa processing","Domestic tour","International tour","Air ticket","Bus, rail or ship ticket","Hotel reservation","Other service"]
 def contact_form(fid="contact-form"): return form("Travel inquiry", field("Service needed", req=True, opts=SERVICES), fid)
-def contact_details():
-    rows = [("pin","Office",f'City Park, {tbc("floor to be confirmed")}, Bypass, Ramu, Cox\'s Bazar, Bangladesh'),
-            ("mail","Email",f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
-            ("phone","Phone",PHONE_HTML),
-            ("fb","Facebook",f'<a href="{FB}" target="_blank" rel="noopener">{NAME} on Facebook</a>')]
-    return '<ul class="details">' + "".join(f"<li>{icon(i)}<div><b>{k}</b><span>{v}</span></div></li>" for i,k,v in rows) + "</ul>"
-def mapbox():
+def location_sec():
     q = "https://www.google.com/maps/search/?api=1&query=City+Park+Ramu+Cox%27s+Bazar"
-    return f'<div class="photo empty map"><span>Google Maps location goes here.<br><a style="color:#e6cd8c" href="{q}" target="_blank" rel="noopener">Search City Park, Ramu on Google Maps</a></span></div>'
+    emb = "https://maps.google.com/maps?q=City+Park,+Ramu,+Cox%27s+Bazar,+Bangladesh&t=m&z=15&output=embed&iwloc=near"
+    rows = [("pin","Our Address",f'City Park, {tbc("floor to be confirmed")}, Bypass, Ramu, Cox\'s Bazar, Bangladesh'),
+            ("clock","Working Hours",f'Office hours: {tbc("to be supplied")}'),
+            ("phone","Contact Us",f'{PHONE_HTML}<br><a href="mailto:{EMAIL}">{EMAIL}</a>'),
+            ("fb","Online &amp; Social",f'<a href="{FB}" target="_blank" rel="noopener">{NAME} on Facebook</a><br><a href="contact.html#inquiry" data-wa><span data-wa-label>Send a message</span></a>')]
+    items = '<ul class="loc-list">' + "".join(f'<li><span class="loc-ico">{icon(i)}</span><div><b>{k}</b><span>{v}</span></div></li>' for i,k,v in rows) + "</ul>"
+    left = f'<div><span class="loc-pill">Visit us</span><h2 class="loc-title">Our Office Location</h2><p class="loc-sub">Visit our office in Ramu for Hajj, Umrah, visa and travel guidance, or get in touch with our team.</p>{items}<a class="btn loc-btn" href="{q}" target="_blank" rel="noopener">Get Directions on Google Maps{icon("arrow")}</a></div>'
+    right = f'<div class="loc-map"><iframe title="Map of City Park, Ramu, Cox\'s Bazar" src="{emb}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
+    return sec(f'<div class="loc-grid">{left}{right}</div>', "", "location")
+def inquiry_sec():
+    info = head("Send a Travel Inquiry","Tell us your destination, dates and number of travellers. Our team replies with available options.") + f'<div class="btns">{wa()}<a class="btn line" href="{FB}" target="_blank" rel="noopener">{icon("fb")}Facebook page</a></div><p class="note" style="margin-top:24px">Prefer to speak directly? Call us at {PHONE_HTML} or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'
+    return sec(f'<div class="split"><div>{info}</div><div>{contact_form()}</div></div>', "cream", "inquiry")
 def cta(t="Planning a journey?", s="Tell us where you want to go and when. Our team will reply with the available options."):
     return f'<section class="cta"><div class="wrap"><div><h2>{t}</h2><p>{s}</p></div><div class="btns">{btn("Send an inquiry","contact.html#inquiry","gold")}{wa("light")}</div></div></section>'
 def page_hero(title, text):
@@ -241,8 +248,7 @@ def home():
         ("Receive Available Options","We reply with choices and what each includes."),("Confirm Your Booking","Check the terms, then confirm with our team.")]) + "</ol>", "cream")
     other = sec(head("Other Services","Support for the rest of your trip.",True) + boxes())
     partners = sec(head("Partner Agencies","",True) + '<ul class="partners">' + "".join(f"<li>{p}</li>" for p in ["Al-Ahli Business Association","Al-Gani","Jonony International","Diganta Travel Agency","Bin Shams","Akash Bari Holidays",'<span lang="ar" dir="rtl">وكالة مكة</span>']) + "</ul>", "cream")
-    contact = sec('<div class="split"><div>' + head("Contact Us","Visit our office in Ramu or send your travel requirements.") + contact_details() + wa("") + mapbox() + "</div><div>" + contact_form() + "</div></div>", "", "inquiry")
-    return hero + offers() + services + hu + tours + why + steps + other + partners + contact
+    return hero + offers() + services + hu + tours + why + steps + other + partners + location_sec() + inquiry_sec()
 
 page("index.html", f"{NAME} | Hajj, Umrah & Travel Agency in Ramu, Cox's Bazar",
      "Hajj, Umrah, visa processing, air, bus, rail and ship tickets, tour packages and hotel inquiries from Al Manasik Tours and Travels, Ramu, Cox's Bazar.", home())
@@ -322,8 +328,7 @@ page("gallery.html", f"Photo Gallery | {NAME}", "Photos of travel destinations, 
 
 # ---------- contact ----------
 page("contact.html", f"Contact Us | {NAME}", "Contact Al Manasik Tours and Travels at City Park, Ramu, Cox's Bazar by email, Facebook or inquiry form.",
- page_hero("Contact","Visit, write or send your travel requirements.") +
- sec('<div class="split"><div>' + head("Our office") + contact_details() + f'<div class="btns">{wa("")}<a class="btn line" href="{FB}" target="_blank" rel="noopener">Visit Facebook page</a></div><p style="margin-top:18px">Office hours: {tbc("to be supplied")}</p></div><div>' + contact_form() + "</div></div>" + mapbox(), "", "inquiry"))
+ page_hero("Contact","Visit, write or send your travel requirements.") + location_sec() + inquiry_sec())
 
 # ---------- photo credits ----------
 def credit(slot, names):
