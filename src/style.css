@@ -5,7 +5,7 @@
   --gold:#b98a35; --gold-l:#e6cd8c; --bronze:#8a6428;
   --cream:#f6f6dd; --cream-l:#fbfbef; --white:#fff;
   --ink:#1f2933; --muted:#52606b; --line:#dfdfc4;
-  --head:"Marcellus",Georgia,serif; --body:"Mulish","Hind Siliguri",Arial,sans-serif;
+  --head:"Cinzel",Georgia,serif; --subhead:"Philosopher",Georgia,serif; --body:"Mulish","Hind Siliguri",Arial,sans-serif;
   --r:10px; color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -15,7 +15,9 @@ img{max-width:100%;height:auto;display:block}
 a{color:var(--green)}
 a:hover{color:var(--green-d)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h1,h2,h3,h4{font-family:var(--head);font-weight:400;line-height:1.22;margin:0 0 .5em;color:var(--navy);text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600;line-height:1.22;margin:0 0 .5em;color:var(--navy);text-wrap:balance;letter-spacing:.01em}
+h3,h4{font-family:var(--subhead);font-weight:700}
+[lang="bn"]{font-family:"Hind Siliguri",Arial,sans-serif}
 h1{font-size:clamp(2.1rem,4.6vw,3.5rem)}
 h2{font-size:clamp(1.65rem,3vw,2.35rem)}
 h3{font-size:1.25rem}
@@ -53,8 +55,8 @@ ul{padding-left:1.2em}
 .brandrow .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .brand img{width:76px;height:76px;flex:none}
-.brand b{display:block;font:400 1.35rem/1.25 var(--head);color:var(--green-d)}
-.brand span{display:block;font-size:.9rem;color:var(--navy);line-height:1.4}
+.brand b{display:block;font:700 1.24rem/1.22 var(--head);color:var(--green);text-transform:uppercase;letter-spacing:.03em}
+.brand span{display:block;font:600 .95rem/1.4 "Hind Siliguri",Arial,sans-serif;color:var(--navy)}
 .menu-btn{display:none}
 .nav{background:var(--green-d);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-bottom:3px solid var(--gold)}
 .nav>.wrap>ul{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}
@@ -85,7 +87,7 @@ ul{padding-left:1.2em}
   .sub a{color:#fff;border:1px solid #ffffff40;border-radius:20px;padding:6px 13px;font-size:.88rem}
 }
 @media (max-width:480px){
-  .brand img{width:52px;height:52px}.brand b{font-size:1.02rem}.brand span{font-size:.76rem}
+  .brand img{width:52px;height:52px}.brand b{font-size:.92rem}.brand span{font-size:.78rem}
   .nav{top:calc(env(safe-area-inset-top,0px) + 77px)}
   .menu-btn{padding:10px 12px}.menu-btn em{display:none}
 }

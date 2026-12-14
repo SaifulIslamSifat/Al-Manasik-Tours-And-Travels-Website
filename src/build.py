@@ -340,7 +340,7 @@ page("photo-credits.html", f"Photo Credits | {NAME}", "Sources and licences of p
  sec('<ul class="checks">' + "".join(credit(k, v) for k, v in PHOTOS.items()) + "</ul>"))
 
 # ---------- write ----------
-FONTS = "https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Philosopher:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&display=swap"
 for f, (title, desc, body) in PAGES.items():
     doc = f'''<!doctype html>
 <html lang="en">
