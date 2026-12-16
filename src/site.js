@@ -1,6 +1,6 @@
 /* EDIT HERE: add verified numbers only. They appear across every page. */
 var AGENCY = {
-  hideExpiredOffers: false,  // set true when going live: offers with an end date then disappear after it
+  hideExpiredUpdates: false, // set true when going live: dated items disappear after their end date
   phone: "+8801815859705",     // e.g. "+8801XXXXXXXXX"
   whatsapp: "8801612917054"   // digits only with country code, e.g. "8801XXXXXXXXX"
 };
@@ -28,11 +28,11 @@ var AGENCY = {
     if (img.complete && !img.naturalWidth && img.currentSrc) next();
   });
 
-  /* Offers carousel */
+  /* Updates carousel */
   $("[data-carousel]").forEach(function (car) {
     var track = car.querySelector(".track"), dots = $(".dots button", car), timer = null, paused = false;
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (AGENCY.hideExpiredOffers) $(".slide[data-expires]", track).forEach(function (s) {
+    if (AGENCY.hideExpiredUpdates || AGENCY.hideExpiredOffers) $(".slide[data-expires]", track).forEach(function (s) {
       if (new Date(s.getAttribute("data-expires") + "T23:59:59") < new Date()) s.remove();
     });
     var slides = $(".slide", track);
@@ -54,10 +54,10 @@ var AGENCY = {
     start();
   });
 
-  /* Fill the inquiry message when a visitor comes from an offer */
-  var offer = (location.search.match(/[?&]offer=([^&]+)/) || [])[1];
-  if (offer) { var d = document.querySelector('#contact-form textarea[name="Details"]');
-    if (d) d.value = "I would like details about: " + decodeURIComponent(offer.replace(/\+/g, " ")); }
+  /* Fill the inquiry message when a visitor comes from an update or offer */
+  var item = (location.search.match(/[?&](?:update|offer)=([^&]+)/) || [])[1];
+  if (item) { var d = document.querySelector('#contact-form textarea[name="Details"]');
+    if (d) d.value = "I would like details about: " + decodeURIComponent(item.replace(/\+/g, " ")); }
 
   if (AGENCY.whatsapp) $("[data-wa]").forEach(function (a) {
     a.href = "https://wa.me/" + AGENCY.whatsapp; a.target = "_blank"; a.rel = "noopener";

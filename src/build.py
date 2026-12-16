@@ -182,31 +182,39 @@ def pilgrim(slot, alt, name, text, href):
     return f'<article class="pilgrim">{photo(slot, alt, "arch")}<div><h3>{name}</h3><p>{text}</p><p>Package price, dates, airline and hotel: {tbc("to be announced")}</p><div class="btns">{btn("Ask for package details","contact.html#inquiry")}<a class="btn line" href="{href}">About {name}</a></div></div></article>'
 
 # ---------- home ----------
-OFFERS = [
- dict(slot="offer-jeep", title="Tourist Jeep Service", expires="",
+UPDATES = [
+ dict(slot="update-victory-day-16dec", title="Victory Day — 16 December", expires="", badge="16 December · Notice",
+      alt="Poster from Al Manasik Tours and Travels marking 16 December Victory Day (Bijoy Dibosh) with tribute to the martyrs and freedom fighters of the 1971 Liberation War.",
+      lines=["Warm greetings on 16 December Victory Day (১৬ ডিসেম্বর বিজয় দিবস).","Heartfelt tribute to the martyrs and valiant freedom fighters of 1971.","Al Manasik Tours and Travels — City Park, 2nd Floor, Bypass, Ramu."],
+      btn_label="Contact our office", q=""),
+ dict(slot="offer-jeep", title="Tourist Jeep Service", expires="", badge="Service",
       alt="Flyer: Tourist Jeep Service with jeep rental, tour package, group and family trips. Contact 01619-553610 or 01870-092122.",
-      lines=["Jeep rental for tours","Tour packages","Group and family trips"], q="Tourist Jeep Service"),
- dict(slot="offer-tour-27nov", title="One-day tour: Ramu – Bandarban – Ramu", expires="2026-11-27", date="Tour date: 27 November",
+      lines=["Jeep rental for tours","Tour packages","Group and family trips"],
+      btn_label="Ask about this service", q="Tourist Jeep Service"),
+ dict(slot="offer-tour-27nov", title="One-day tour: Ramu – Bandarban – Ramu", expires="2026-11-27", badge="Tour date: 27 November",
       alt="Flyer: exclusive one-day tour Ramu to Bandarban and back on 27 November. Package price 1,299 taka, booking money 650 taka, booking closes 26 November.",
-      lines=["Visits: Dhatu Jadi, Rajbihar, waterfall, Meghla, Nilachal","Package price: 1,299 taka. Booking money: 650 taka","Includes microbus transport, lunch and a tour guide","Booking closes 26 November"], q="One-day tour Ramu-Bandarban-Ramu, 27 November"),
- dict(slot="offer-tour-20nov", title="One-day tour: Ramu – Bandarban – Ramu", expires="2026-11-20", date="Tour date: 20 November 2026",
+      lines=["Visits: Dhatu Jadi, Rajbihar, waterfall, Meghla, Nilachal","Package price: 1,299 taka. Booking money: 650 taka","Includes microbus transport, lunch and a tour guide","Booking closes 26 November"],
+      btn_label="Ask about this tour", q="One-day tour Ramu-Bandarban-Ramu, 27 November"),
+ dict(slot="offer-tour-20nov", title="One-day tour: Ramu – Bandarban – Ramu", expires="2026-11-20", badge="Tour date: 20 November 2026",
       alt="Flyer: one-day tour package Ramu to Bandarban and back on 20 November 2026, 7:30 am from City Park Ramu Bypass. Package price 1,299 taka, booking money 650 taka.",
-      lines=["Departs 7:30 am from City Park, Ramu Bypass","Package price: 1,299 taka. Booking money: 650 taka","Includes microbus transport, lunch and a tour guide","Booking closed 18 November 2026"], q="One-day tour Ramu-Bandarban-Ramu, 20 November"),
+      lines=["Departs 7:30 am from City Park, Ramu Bypass","Package price: 1,299 taka. Booking money: 650 taka","Includes microbus transport, lunch and a tour guide","Booking closed 18 November 2026"],
+      btn_label="Ask about this tour", q="One-day tour Ramu-Bandarban-Ramu, 20 November"),
 ]
-def offers():
-    n = len(OFFERS); sl = ""
-    for i, o in enumerate(OFFERS):
-        src = find(o["slot"])
-        exp = f' data-expires="{o["expires"]}"' if o["expires"] else ""
-        date = f'<p class="sample" style="align-self:flex-start">{o["date"]}</p>' if o.get("date") else ""
-        q = urllib.parse.quote_plus(o["q"])
-        sl += f'''<article class="slide" role="group" aria-roledescription="slide" aria-label="Offer {i+1} of {n}"{exp}>
-<div class="shot"><div class="blur" style="background-image:url({src})"></div><img src="{src}" alt="{html.escape(o["alt"])}" {"" if i == 0 else 'loading="lazy"'}></div>
-<div class="info"><h3>{o["title"]}</h3>{date}<ul class="checks">{"".join(f"<li>{l}</li>" for l in o["lines"])}</ul>
-<div class="btns"><a class="btn" href="contact.html?offer={q}#inquiry">Ask about this offer</a>{wa("line")}</div></div></article>'''
-    ctl = f'''<div class="car-nav"><button class="car-btn prev" type="button" aria-label="Previous offer">&#8249;</button><div class="dots" role="group" aria-label="Choose offer">{"".join(f'<button type="button" aria-label="Show offer {i+1}"></button>' for i in range(n))}</div><button class="car-btn next" type="button" aria-label="Next offer">&#8250;</button></div>'''
-    return sec(head("Latest Offers","Current tours and services from our office. Ask us for dates and availability.",True) +
-        f'<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Latest offers"><div class="track" tabindex="0">{sl}</div>{ctl}</div>', "cream", "offers")
+def updates():
+    n = len(UPDATES); sl = ""
+    for i, u in enumerate(UPDATES):
+        src = find(u["slot"])
+        exp = f' data-expires="{u["expires"]}"' if u["expires"] else ""
+        badge = f'<p class="sample" style="align-self:flex-start">{u["badge"]}</p>' if u.get("badge") else ""
+        href = f'contact.html?update={urllib.parse.quote_plus(u["q"])}#inquiry' if u.get("q") else "contact.html#inquiry"
+        lbl = u.get("btn_label", "Send an inquiry")
+        sl += f'''<article class="slide" role="group" aria-roledescription="slide" aria-label="Update {i+1} of {n}"{exp}>
+<div class="shot"><div class="blur" style="background-image:url({src})"></div><img src="{src}" alt="{html.escape(u["alt"])}" {"" if i == 0 else 'loading="lazy"'}></div>
+<div class="info"><h3>{u["title"]}</h3>{badge}<ul class="checks">{"".join(f"<li>{l}</li>" for l in u["lines"])}</ul>
+<div class="btns"><a class="btn" href="{href}">{lbl}</a>{wa("line")}</div></div></article>'''
+    ctl = f'''<div class="car-nav"><button class="car-btn prev" type="button" aria-label="Previous update">&#8249;</button><div class="dots" role="group" aria-label="Choose update">{"".join(f'<button type="button" aria-label="Show update {i+1}"></button>' for i in range(n))}</div><button class="car-btn next" type="button" aria-label="Next update">&#8250;</button></div>'''
+    return sec(head("Latest Updates","Notices, announcements, offers and updates from our office.",True) +
+        f'<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Latest updates"><div class="track" tabindex="0">{sl}</div>{ctl}</div>', "cream", "updates")
 
 def home():
     bg = find("hero")
@@ -246,7 +254,7 @@ def home():
         ("Receive Available Options","We reply with choices and what each includes."),("Confirm Your Booking","Check the terms, then confirm with our team.")]) + "</ol>", "cream")
     other = sec(head("Other Services","Support for the rest of your trip.",True) + boxes())
     partners = sec(head("Partner Agencies","",True) + '<ul class="partners">' + "".join(f"<li>{p}</li>" for p in ["Al-Ahli Business Association","Al-Gani","Jonony International","Diganta Travel Agency","Bin Shams","Akash Bari Holidays",'<span lang="ar" dir="rtl">وكالة مكة</span>']) + "</ul>", "cream")
-    return hero + offers() + services + hu + tours + why + steps + other + partners + location_sec() + inquiry_sec()
+    return hero + updates() + services + hu + tours + why + steps + other + partners + location_sec() + inquiry_sec()
 
 page("index.html", f"{NAME} | Hajj, Umrah & Travel Agency in Ramu, Cox's Bazar",
      "Hajj, Umrah, visa processing, air, bus, rail and ship tickets, tour packages and hotel inquiries from Al Manasik Tours and Travels, Ramu, Cox's Bazar.", home())
